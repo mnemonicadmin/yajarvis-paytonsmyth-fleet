@@ -1,0 +1,93 @@
+{
+  "id": "paytonsmyth-fleet",
+  "name": "Payton Smyth Fleet",
+  "version": "0.1.0",
+  "description": "Голосовой оркестратор для парка машин Payton Smyth Fleet (TLS-in-Transit): статус узлов, dry_run, запуск exec/agent батчей, опрос завершения с озвучкой и защита токеном operator.",
+  "author": "Payton Smyth",
+  "homepage": "https://github.com/mnemonicadmin/yajarvis-paytonsmyth-fleet",
+  "kind": "lua",
+  "main": "main.lua",
+  "api": 1,
+  "min_core": "0.11.0",
+  "category": "dev",
+  "icon": "link",
+  "provides": [
+    "tools",
+    "commands"
+  ],
+  "permissions": [
+    "tools",
+    "commands",
+    "network",
+    "storage",
+    "timers",
+    "say"
+  ],
+  "network_allow": [
+    "fleet.paytonsmyth.com"
+  ],
+  "settings": [
+    {
+      "key": "broker_url",
+      "label": "URL брокера Fleet",
+      "type": "text",
+      "default": "https://fleet.paytonsmyth.com",
+      "hint": "Без завершающего слэша. Для self-hosted также добавьте свой домен или CIDR в network_allow внутри plugin.json."
+    },
+    {
+      "key": "mcp_token",
+      "label": "MCP токен (роль operator)",
+      "type": "password",
+      "required": true,
+      "default": "",
+      "hint": "Используйте ТОЛЬКО PaytonSmyth_mcp_... (не admin_token!). Хранится защищённо; пустое поле сохраняет прежний ключ."
+    },
+    {
+      "key": "default_tag",
+      "label": "Тег по умолчанию (опц.)",
+      "type": "text",
+      "default": "",
+      "hint": "Например: env:prod. Подставляется при запуске команды, если цели не указаны явно."
+    },
+    {
+      "key": "require_dry_run",
+      "label": "Требовать dry_run перед запуском",
+      "type": "bool",
+      "default": true,
+      "hint": "Защита от ошибок распознавания речи: без confirmed=true сначала выполняется предварительный показ целевых машин."
+    },
+    {
+      "key": "announce_done",
+      "label": "Озвучивать завершение батча",
+      "type": "bool",
+      "default": true,
+      "hint": "Фоновый таймер опрашивает запущенные батчи и зачитывает короткую сводку голосом."
+    },
+    {
+      "key": "poll_interval_s",
+      "label": "Интервал опроса батчей (сек)",
+      "type": "number",
+      "default": 5,
+      "min": 3,
+      "max": 60,
+      "hint": "Как часто проверять выполняющиеся батчи (от 3 до 60 секунд)."
+    },
+    {
+      "key": "fast_commands",
+      "label": "Быстрые голосовые команды без LLM",
+      "type": "bool",
+      "default": true,
+      "hint": "«Статус флота», «кто онлайн во флоте», «последний батч флота» отвечают мгновенно без токенов нейросети."
+    }
+  ],
+  "actions": [
+    {
+      "id": "test-connection",
+      "label": "Проверить связь"
+    },
+    {
+      "id": "list-nodes",
+      "label": "Показать узлы"
+    }
+  ]
+}
