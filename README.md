@@ -1,4 +1,19 @@
-# YaJarvis Plugin: Payton Smyth Fleet (`paytonsmyth-fleet` v0.2.0)
+<p align="center">
+  <img src="assets/social-preview.png" alt="Payton Smyth Fleet — YaJarvis Voice Plugin v0.2.0" width="100%">
+</p>
+
+<h1 align="center">Payton Smyth Fleet — YaJarvis Plugin (<code>v0.2.0</code>)</h1>
+
+<p align="center">
+  <img src="assets/logo-ps.png" alt="Payton Smyth Logo" width="84">
+</p>
+
+<p align="center">
+  <a href="https://github.com/mnemonicadmin/yajarvis-paytonsmyth-fleet/releases/latest"><img src="https://img.shields.io/github/v/release/mnemonicadmin/yajarvis-paytonsmyth-fleet?color=3d6e3b&label=release" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/YaJarvis-api%201%20%7C%20Lua-008080" alt="YaJarvis Lua">
+  <img src="https://img.shields.io/badge/tools-6-808000" alt="6 Tools">
+  <img src="https://img.shields.io/badge/license-MS--RL-475569" alt="MS-RL">
+</p>
 
 Голосовой оркестратор на Lua (`api: 1`, `min_core: 0.11.0`) для управления парком машин **Payton Smyth Fleet** через Яндекс Станцию с **YaJarvis**.
 
