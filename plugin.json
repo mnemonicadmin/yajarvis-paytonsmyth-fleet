@@ -1,10 +1,10 @@
 {
   "id": "paytonsmyth-fleet",
   "name": "Payton Smyth Fleet",
-  "version": "0.1.0",
-  "description": "Голосовой оркестратор для парка машин Payton Smyth Fleet (TLS-in-Transit): статус узлов, dry_run, запуск exec/agent батчей, опрос завершения с озвучкой и защита токеном operator.",
+  "version": "0.2.0",
+  "description": "Голосовой оркестратор для парка машин Payton Smyth Fleet (TLS-in-Transit): теги AND/OR/NOT, защитный exclude_tags, живой вывод команд в речь, прогресс agent-задач, уникальные приветствия и строгая защита токеном operator.",
   "author": "Payton Smyth",
-  "homepage": "https://github.com/mnemonicadmin/yajarvis-paytonsmyth-fleet",
+  "homepage": "https://fleet.paytonsmyth.com/",
   "kind": "lua",
   "main": "main.lua",
   "api": 1,
@@ -44,10 +44,42 @@
     },
     {
       "key": "default_tag",
-      "label": "Тег по умолчанию (опц.)",
+      "label": "Теги по умолчанию (через запятую, опц.)",
       "type": "text",
       "default": "",
-      "hint": "Например: env:prod. Подставляется при запуске команды, если цели не указаны явно."
+      "hint": "Например: env:staging или env:prod,role:web. Подставляются при запуске команды, если цели не указаны явно."
+    },
+    {
+      "key": "default_exclude_tags",
+      "label": "Всегда исключать теги (NOT, опц.)",
+      "type": "text",
+      "default": "",
+      "hint": "Например: tier:critical. Защищает критичные узлы от голосовых массовых запусков (не действует при явном выборе node_ids)."
+    },
+    {
+      "key": "output_mode",
+      "label": "Формат озвучки вывода команд",
+      "type": "select",
+      "default": "compact",
+      "options": [
+        { "value": "compact", "label": "Компактный (до 3 машин — вывод, больше — сводка)" },
+        { "value": "per_node", "label": "По каждой машине (до 5 машин с коротким выводом)" },
+        { "value": "summary", "label": "Только сводка и кластер ошибок" }
+      ],
+      "hint": "Определяет, зачитывать ли фактический вывод успешных команд (uptime, df, hostname) или только счётчики."
+    },
+    {
+      "key": "greeting_mode",
+      "label": "Уникальные приветствия флота",
+      "type": "select",
+      "default": "both",
+      "options": [
+        { "value": "both", "label": "При запуске и по команде «привет флот»" },
+        { "value": "on_command", "label": "Только по команде «привет флот»" },
+        { "value": "on_boot", "label": "Только при запуске плагина" },
+        { "value": "off", "label": "Выключено" }
+      ],
+      "hint": "12 уникальных реплик в стиле Архитектора без повторов подряд, с живой сводкой онлайна."
     },
     {
       "key": "require_dry_run",
@@ -77,7 +109,7 @@
       "label": "Быстрые голосовые команды без LLM",
       "type": "bool",
       "default": true,
-      "hint": "«Статус флота», «кто онлайн во флоте», «последний батч флота» отвечают мгновенно без токенов нейросети."
+      "hint": "«Статус флота», «теги флота», «последний батч», «привет флот» отвечают мгновенно за 0 токенов нейросети."
     }
   ],
   "actions": [
@@ -88,6 +120,14 @@
     {
       "id": "list-nodes",
       "label": "Показать узлы"
+    },
+    {
+      "id": "list-tags",
+      "label": "Показать теги"
+    },
+    {
+      "id": "last-batch",
+      "label": "Последний батч"
     }
   ]
 }
